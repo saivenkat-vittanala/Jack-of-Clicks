@@ -327,7 +327,7 @@
 .original.original .e-569a7ce > .e-widget > * {max-width:820px;margin-inline:auto;}
 .original.original .e-569a7ce > .e-widget:has(> .e-text) {margin-block:28px 56px;}
 .original.original .e-569a7ce > .e-widget > .e-text {max-width:560px;}
-.original.original .e-569a7ce > .e-container {width:auto;flex:0 1 320px;padding:0;align-items:center;}
+.original.original .e-569a7ce > .e-container {width:auto;min-width:0;max-width:320px;flex:1 1 0;padding:0;align-items:center;flex-wrap:nowrap;gap:0;}
 .original.original .e-569a7ce > .e-container > .e-widget {width:100%;}
 
 /* Hero copy stays inside its column and clear of the card edge. */
@@ -389,4 +389,18 @@
 }
 @media(max-width:767px) {
  .original.original .e-f417119 {padding-bottom:28px;}
+}
+.original.original .e-569a7ce > .e-container > .e-widget:has(> .e-heading) {margin:0 0 20px;--heading-font-size:20px;}
+.original.original .e-569a7ce > .e-container .e-text {overflow-wrap:anywhere;}
+@media(max-width:767px) {
+ .original.original .e-569a7ce {column-gap:20px;}
+ .original.original .e-569a7ce > .e-container > .e-widget:has(> .e-heading) {--heading-font-size:18px;margin-bottom:14px;}
+ .original.original .e-569a7ce > .e-container .e-text {font-size:14px;line-height:24px;}
+}
+.original.original .e-569a7ce > .e-container .e-heading :is(h1,h2,h3,h4,h5,h6) {font-size:var(--heading-font-size,20px);line-height:1.2;}
+@media(max-width:479px) {
+ .original.original .e-569a7ce {column-gap:12px;}
+ .original.original .e-569a7ce > .e-container > .e-widget:has(> .e-heading) {--heading-font-size:16px;}
+ .original.original .e-569a7ce > .e-container .e-heading :is(h1,h2,h3,h4,h5,h6) {white-space:nowrap;}
+ .original.original .e-569a7ce > .e-container .e-text {font-size:13px;line-height:22px;}
 }
