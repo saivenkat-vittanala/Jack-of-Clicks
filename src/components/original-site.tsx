@@ -17,7 +17,7 @@ export function localLink(url = "#") { return url.replace(/^https?:\/\/(www\.)?j
 function image(url?: string) { return url ? assets[url] ?? "" : ""; }
 function cleanHtml(html: string) { return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "").replace(/\son\w+\s*=\s*"[^"]*"/gi, "").replace(/https?:\/\/jackofclicks.com\/wp-content\/uploads\/[^"\s<>]+/g, url => image(url)).replace(/https?:\/\/jackofclicks.com/g, "").replace(/<table/g, '<table class="package-table"'); }
 function heading(text = ""): ReactNode { const match = text.match(/\[(?:highlight|typewriter) text="?([^\]]*)\]/); if (!match) return text; const first = text.split("[")[0]; const highlight = match[1]?.replace(/"/g, "").split(",")[0]; return <>{first}<em>{highlight}</em>{text.split("]")[1]}</>; }
-function Carousel({ children, label }: { children: ReactNode; label: string }) { const ref = useRef<HTMLDivElement>(null); const scroll = (left: number) => ref.current?.scrollBy({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return <><div className="arrow-controls mb-6"><Button variant="ghost" size="icon" aria-label={`Previous ${label}`} onClick={() => scroll(-400)}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label={`Next ${label}`} onClick={() => scroll(400)}><ArrowRight /></Button></div><div ref={ref} className="e-carousel">{children}</div></>; }
+function Carousel({ children, label }: { children: ReactNode; label: string }) { const ref = useRef<HTMLDivElement>(null); const scroll = (left: number) => ref.current?.scrollBy({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return <><div className={`arrow-controls arrow-controls-${label.replace(/\s+/g, "-")} mb-6`}><Button variant="ghost" size="icon" aria-label={`Previous ${label}`} onClick={() => scroll(-400)}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label={`Next ${label}`} onClick={() => scroll(400)}><ArrowRight /></Button></div><div ref={ref} className={`e-carousel e-carousel-${label.replace(/\s+/g, "-")}`}>{children}</div></>; }
 function Widget({ node }: { node: Element }) {
  const s = node.settings || {}; const type = node.widgetType;
  if (type === "pxl_heading") return <div className="e-heading">{s['sub_title'] && <span className="subtitle">{s['sub_title']}</span>}{s['title'] && (node.id === "1228d6c" ? <h1>{heading(s['title'])}</h1> : <h2>{heading(s['title'])}</h2>)}</div>;
@@ -45,16 +45,35 @@ function Widget({ node }: { node: Element }) {
  if (type === "pxl_icon") return <div className="flex gap-6">{(s['icons'] || []).map((item: Settings, i: number) => <a key={i} href={item['icon_link']?.url} target="_blank" rel="noreferrer" aria-label={["Facebook", "Twitter", "Instagram", "Pinterest"][i]}>{["f", "𝕏", "◎", "P"][i]}</a>)}</div>;
  if (type === "pxl_text_slip") return <div className="e-marquee">{(s['items'] || []).slice(0, 5).map((item: Settings) => <span key={item['text']}>{item['text']}　✦　</span>)}</div>;
  if (type === "pxl_contact_form") return <form className="subscribe-form" action="mailto:jackofclicks@gmail.com" method="get"><input type="email" name="body" required aria-label="Email address" placeholder="Enter your email address" /><Button type="submit" className="original-button">Subscribe<ArrowRight /></Button></form>;
- if (type === "pxl_post_grid") return <div className="grid grid-cols-1 md:grid-cols-2 gap-8">{pages.filter(p => p.html.includes("portfolio") && !p.title.includes("Home")).slice(0, 4).map(p => <a href={`/${p.slug}`} key={p.id}>{p.title}<ArrowRight /></a>)}</div>;
+ if (type === "pxl_post_grid") return <div className="portfolio-list">{pages.filter(p => p.html.includes("portfolio") && !p.title.includes("Home")).slice(0, 4).map((p, i) => <a href={`/${p.slug}`} key={p.id}><span className="portfolio-index">0{i + 1}</span><span className="portfolio-title">{p.title}</span><ArrowRight /></a>)}</div>;
  if (type === "pxl_post_carousel") return <Carousel label="news">{pages.filter(p => !layouts[p.id]).slice(0, 7).map(p => <article className="service-item" key={p.id}><h3><a href={`/${p.slug}`}>{p.title}</a></h3><a href={`/${p.slug}`}>Read More ↗</a></article>)}</Carousel>;
  if (type === "pxl_accordion") return <div>{(s['accordion'] || s['accordions'] || []).map((item: Settings, i: number) => <details key={i}><summary>{item['title']}</summary><div dangerouslySetInnerHTML={{ __html: cleanHtml(item['content'] || "") }} /></details>)}</div>;
  return null;
 }
-function Elements({ nodes }: { nodes: Element[] }) { return nodes.map(node => {
+const isWidget = (node: Element | undefined, type: string) => node?.elType === "widget" && node.widgetType === type;
+function hasSurface(s: Settings) {
+ const radius = s['border_radius'] || {};
+ return ["classic", "gradient"].includes(s['background_background']) || ["top", "right", "bottom", "left"].some(side => Number(radius[side]) > 0);
+}
+function Elements({ nodes }: { nodes: Element[] }) { return nodes.map((node, index) => {
  const s = node.settings || {};
+ if (node.elType !== "container") {
+  const align = s['align'] || s['image_align'] || (node.widgetType === "pxl_counter" && s['_flex_align_self'] === "center" ? "center" : undefined);
+  return <div key={node.id} className={`e-widget e-${node.id}${["left", "center", "right"].includes(align) ? ` e-align-${align}` : ""}`}><Widget node={node} /></div>;
+ }
+ const children = node.elements || [];
+ const cardCount = (item?: Element) => (item?.elements || []).filter(child => isWidget(child, "pxl_icon_box")).length;
  const wide = s['boxed_width']?.unit === "px" && Number(s['boxed_width']?.size) >= 1000;
  const shell = wide || !s['width']?.size;
- return node.elType === "container" ? <div key={node.id} className={`e-container e-${node.id}${shell ? " e-layout-shell" : ""}${wide ? " e-wide-shell" : ""}`}><Elements nodes={node.elements || []} /></div> : <div key={node.id} className={`e-widget e-${node.id}`}><Widget node={node} /></div>;
+ const classes = [`e-container e-${node.id}`];
+ if (shell) classes.push("e-layout-shell");
+ if (wide) classes.push("e-wide-shell");
+ if (hasSurface(s)) classes.push("e-surface");
+ if (cardCount(node) > 1) classes.push("e-card-row");
+ if (node.elType === "container" && cardCount(nodes[index + 1]) > 1) classes.push("e-card-intro");
+ if (children.some(child => cardCount(child) > 1)) classes.push("e-card-section");
+ if (children.some(child => isWidget(child, "pxl_post_grid"))) classes.push("e-split-list");
+ return <div key={node.id} className={classes.join(" ")}><Elements nodes={children} /></div>;
  }); }
 export function OriginalSite({ pageId = "60", slug }: { pageId?: string; slug?: string }) {
  const siteRef = useRef<HTMLDivElement>(null);
