@@ -375,12 +375,13 @@
   --package-panel-deep: oklch(0.254284 0.136297 282.9631);
   --package-panel-foreground: oklch(1 0 0);
   --package-ink: oklch(0 0 0);
-  --package-line: color-mix(in oklab, var(--package-panel-foreground) 16%, transparent);
-  --package-soft: color-mix(in oklab, var(--package-panel-foreground) 78%, transparent);
+  --package-panel-tint: color-mix(in oklab, var(--package-panel) 5%, transparent);
+  --package-line: color-mix(in oklab, var(--package-panel) 18%, transparent);
+  --package-soft: color-mix(in oklab, var(--package-ink) 68%, transparent);
 }
 .original .package-compare {width:100%;overflow:visible;font-size:clamp(11.5px,1.3vh,14px);}
 .original .plan-tabs {display:none;}
-.original .table-wrap {width:100%;overflow:hidden;border-radius:24px;color:var(--package-panel-foreground);background:linear-gradient(135deg,var(--package-panel),var(--package-panel-deep));box-shadow:0 30px 60px -30px color-mix(in oklab,var(--package-panel) 70%,transparent);}
+.original .table-wrap {width:100%;overflow:hidden;border-radius:24px;color:var(--package-ink);background:var(--package-panel-tint);border:1px solid var(--package-line);}
 .original .package-table {width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;color:inherit;}
 .original .package-table th,.original .package-table td {padding:.7em 1.5em;text-align:left;vertical-align:top;border:0;border-bottom:1px solid var(--package-line);font-size:1em;line-height:1.45;overflow-wrap:break-word;}
 .original .package-table th + th,.original .package-table td + td {border-left:1px solid var(--package-line);}
@@ -390,17 +391,17 @@
 .original .package-table th:nth-child(3) {background:var(--package-accent);color:var(--package-accent-foreground);}
 .original .package-table th:nth-child(3) .price {color:var(--package-accent-foreground);}
 .original .package-table .feature-title {font-family:"Syne",sans-serif;font-size:1.05em;font-weight:600;vertical-align:middle;}
-.original .package-table tbody td:first-child {background:color-mix(in oklab,var(--package-ink) 28%,transparent);}
-.original .package-table tbody td:nth-child(3) {background:color-mix(in oklab,var(--package-accent) 13%,transparent);}
+.original .package-table tbody td:first-child {background:var(--package-panel-tint);color:var(--package-panel-deep);}
+.original .package-table tbody td:nth-child(3) {background:color-mix(in oklab,var(--package-accent) 16%,transparent);}
 .original .package-table .muted {color:var(--package-soft);font-size:1em;}
-.original .package-table .cross {color:var(--package-accent);margin-right:6px;}
+.original .package-table .cross {color:var(--package-panel);margin-right:6px;}
 .original .package-table tbody tr {transition:background-color 160ms ease;}
-.original .package-table tbody tr:hover {background:color-mix(in oklab,var(--package-panel-foreground) 7%,transparent);}
+.original .package-table tbody tr:hover {background:var(--package-panel-tint);}
 .original .package-table tbody tr:last-child td {border-bottom:0;padding-block:1em;vertical-align:middle;}
-.original .package-table .enquire-btn {display:inline-flex;align-items:center;justify-content:space-between;gap:1.2em;min-height:3em;padding:.5em 1.5em;border-radius:999px;background:var(--package-panel-foreground);color:var(--package-ink);font-weight:600;white-space:nowrap;transition:background-color 160ms ease,color 160ms ease;}
+.original .package-table .enquire-btn {display:inline-flex;align-items:center;justify-content:space-between;gap:1.2em;min-height:3em;padding:.5em 1.5em;border-radius:999px;background:var(--package-ink);color:var(--package-panel-foreground);font-weight:600;white-space:nowrap;transition:background-color 160ms ease,color 160ms ease;}
 .original .package-table .enquire-btn::after {content:"↗";font-size:1.3em;line-height:1;}
 .original .package-table td:nth-child(3) .enquire-btn,.original .package-table .enquire-btn:hover {background:var(--package-accent);color:var(--package-accent-foreground);}
-.original .package-table .enquire-btn:focus-visible {outline:2px solid var(--package-panel-foreground);outline-offset:3px;}
+.original .package-table .enquire-btn:focus-visible {outline:2px solid var(--package-panel);outline-offset:3px;}
 @media(max-width:1024px) {
   .original .package-compare {font-size:13px;}
   .original .package-table th,.original .package-table td {padding-inline:1em;}
