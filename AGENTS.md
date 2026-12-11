@@ -31,3 +31,5 @@ use the editor.
 
 - Render the uploaded public site through a shared Elementor presentation adapter and generated CSS, so source layout settings remain consistent across React pages.
 - Keep WordPress executable code and account records out of this presentation-only conversion, because the PHP installer cannot run on the target runtime.
+
+- Keep site motion in the shared client-side motion hook with observer cleanup and reduced-motion handling, so every converted page retains its source layout and accessibility.

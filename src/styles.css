@@ -259,3 +259,30 @@
 }
 @media(max-width:1200px){.original .e-carousel > * {flex-basis:calc(33.333% - 20px)}.original .e-menu {gap:20px}.original .site-header {width:calc(100% - 30px)}.original .service-item {padding:25px}.original .e-heading h2 {font-size:45px;line-height:1.1}}
 @media(max-width:767px){.original .e-container {flex-wrap:wrap;gap:20px}.original .e-container > .e-container {width:100%;max-width:100%}.original .e-widget {max-width:100%;}.original .site-header {position:relative;top:0;left:0;transform:none;width:100%;}.original .site-header > .e-container {padding:12px 20px;border-radius:0;flex-wrap:nowrap;}.original .site-header .e-container {gap:10px}.original .site-header .e-menu {display:none}.original .site-header .e-logo img {height:50px}.original .site-header .e-widget:has(.original-button) {display:none}.original .mobile-toggle {display:inline-flex;position:absolute;right:20px;top:22px;z-index:30}.original .mobile-nav {padding:20px;display:flex;flex-direction:column;gap:20px;background:var(--background)}.original .e-heading h1 {font-size:35px;line-height:45px}.original .e-heading h2 {font-size:35px;line-height:1.15}.original .e-carousel > * {flex-basis:85%}.original .e-counter {font-size:65px}.original .subscribe-form {flex-direction:column;padding:0 15px}.original .package-table {min-width:850px}.original .e-marquee {font-size:30px}.original .article-content {margin-top:30px}.original .article-content h1 {font-size:35px}}
+
+/* Motion enhances the recovered layout without changing its dimensions. */
+.original .motion-parallax {translate:0 var(--parallax-y, 0px);}
+.original .original-button,.original .play-button,.original .arrow-controls button,.original .service-item,.original .e-icon-box {transition:transform 220ms ease,background-color 220ms ease,color 220ms ease,border-color 220ms ease;}
+.original .original-button svg,.original .arrow-controls svg,.original .play-button svg {transition:transform 220ms ease;}
+.original .original-button:active,.original .arrow-controls button:active,.original .play-button:active {transform:scale(.97);}
+.original .e-menu a {position:relative;transition:color 180ms ease;}
+.original .e-menu a::after {content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 220ms ease;}
+.original .e-menu a:focus-visible::after {transform:scaleX(1);}
+.original input,.original textarea {transition:border-color 180ms ease,outline-color 180ms ease;}
+.original input:focus-visible,.original textarea:focus-visible {outline:2px solid var(--ring);outline-offset:3px;border-color:var(--foreground);}
+.original .package-table .enquire-btn::after {transition:transform 220ms ease;}
+.original .mobile-nav {animation:menu-enter 220ms ease both;}
+@keyframes menu-enter {from {opacity:0;transform:translateY(-6px);}to {opacity:1;transform:translateY(0);}}
+@media(hover:hover) and (pointer:fine) {
+  .original .original-button:hover,.original .play-button:hover {transform:translateY(-3px);}
+  .original .original-button:hover svg,.original .arrow-controls button:hover svg {transform:translateX(3px);}
+  .original .play-button:hover svg {transform:scale(1.12);}
+  .original .service-item:hover,.original .e-icon-box:hover {transform:translateY(-4px);}
+  .original .e-menu a:hover::after {transform:scaleX(1);}
+  .original .package-table .enquire-btn:hover::after {transform:translate(2px,-2px);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .original .motion-parallax {translate:none;}
+  .original *, .original *::before, .original *::after {animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+  .original .original-button,.original .play-button,.original .arrow-controls button,.original .service-item,.original .e-icon-box,.original .original-button svg,.original .arrow-controls svg,.original .play-button svg,.original .package-table .enquire-btn::after {transform:none !important;}
+}
