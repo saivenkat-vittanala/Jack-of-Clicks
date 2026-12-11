@@ -7,3 +7,7 @@
 - [x] Add subtle image parallax and scroll reveals through the shared presentation adapter.
 - [x] Add button, navigation, card, and enquiry micro animations with reduced-motion support.
 - [x] Verify desktop/mobile motion and existing navigation.
+
+# Consistent gutters
+- [x] Align page bands, nested content, header, tables, and footer with shared gutter tokens.
+- [x] Verify horizontal alignment on desktop, tablet, and mobile pages.

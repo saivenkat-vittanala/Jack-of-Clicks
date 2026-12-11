@@ -50,7 +50,12 @@ function Widget({ node }: { node: Element }) {
  if (type === "pxl_accordion") return <div>{(s['accordion'] || s['accordions'] || []).map((item: Settings, i: number) => <details key={i}><summary>{item['title']}</summary><div dangerouslySetInnerHTML={{ __html: cleanHtml(item['content'] || "") }} /></details>)}</div>;
  return null;
 }
-function Elements({ nodes }: { nodes: Element[] }) { return nodes.map(node => node.elType === "container" ? <div key={node.id} className={`e-container e-${node.id}`}><Elements nodes={node.elements || []} /></div> : <div key={node.id} className={`e-widget e-${node.id}`}><Widget node={node} /></div>); }
+function Elements({ nodes }: { nodes: Element[] }) { return nodes.map(node => {
+ const s = node.settings || {};
+ const wide = s['boxed_width']?.unit === "px" && Number(s['boxed_width']?.size) >= 1000;
+ const shell = wide || !s['width']?.size;
+ return node.elType === "container" ? <div key={node.id} className={`e-container e-${node.id}${shell ? " e-layout-shell" : ""}${wide ? " e-wide-shell" : ""}`}><Elements nodes={node.elements || []} /></div> : <div key={node.id} className={`e-widget e-${node.id}`}><Widget node={node} /></div>;
+ }); }
 export function OriginalSite({ pageId = "60", slug }: { pageId?: string; slug?: string }) {
  const siteRef = useRef<HTMLDivElement>(null);
  useSiteMotion(siteRef, slug || pageId);

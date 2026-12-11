@@ -34,3 +34,4 @@ use the editor.
 
 - Keep site motion in the shared client-side motion hook with observer cleanup and reduced-motion handling, so every converted page retains its source layout and accessibility.
 - Apply leadership presentation updates in the shared team renderer rather than modifying recovered layouts, so all public team pages stay consistent without changing customer testimonials.
+- Use shared gutter tokens on section bands and mark nested layout shells in the presentation adapter to prevent compounded side spacing while retaining source column widths.
