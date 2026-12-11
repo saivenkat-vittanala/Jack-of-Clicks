@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Menu, Play, X, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteMotion } from "@/hooks/use-site-motion";
+import ceoPortrait from "@/assets/lakshmi-narsimhan.png.asset.json";
 import layoutsData from "@/data/layouts.json";
 import assetData from "@/data/assets.json";
 import pages from "@/data/pages.json";
@@ -32,7 +33,11 @@ function Widget({ node }: { node: Element }) {
  if (type === "pxl_video_player") return s['video_link'] ? <Button asChild className="play-button" variant="ghost"><a href={s['video_link']} target="_blank" rel="noreferrer" aria-label="Play video"><Play /></a></Button> : image(s['image']?.url) ? <img className="w-full" src={image(s['image']?.url)} alt="Garseo team" loading="lazy" /> : null;
  if (type === "pxl_arrow_carousel") return null;
  if (type === "pxl_post_carousel" && s['post_type'] === "service") return <Carousel label="services">{services.map((item, i) => <article className="service-item" key={item.title}><span>0{i + 1}</span><h3><a href={localLink(item.url)}>{item.title}</a></h3><p>{i < 4 ? "A wide range services which web development to digital marketing with search engine optimization" : "Organic search is one of the most ever green methods of acquiring traffic for your website."}</p><a href={localLink(item.url)}>Learn More ↗</a></article>)}</Carousel>;
- if (type === "pxl_team_carousel") return <Carousel label="team members">{(s['team'] || []).map((item: Settings) => <article className="team-item" key={item['title']}><img src={image(item['image']?.url)} alt={item['title']} loading="lazy" /><h3>{item['title']}</h3><p>{item['position']}</p></article>)}</Carousel>;
+ if (type === "pxl_team_carousel") return <Carousel label="team members">{(s['team'] || []).map((item: Settings) => {
+   const isCeo = /^CEO(?:,|$)/i.test(item['position'] || "");
+   const name = isCeo ? "Lakshmi Narsimhan" : item['title'];
+   return <article className="team-item" key={item['title']}><img src={isCeo ? ceoPortrait.url : image(item['image']?.url)} alt={name} loading="lazy" /><h3>{name}</h3><p>{item['position']}</p></article>;
+ })}</Carousel>;
  if (type === "pxl_testimonial_carousel") return <Carousel label="testimonials">{(s['testimonial'] || []).map((item: Settings) => <article className="testimonial" key={item['title']}><blockquote>{item['desc']}</blockquote><img src={image(item['image']?.url)} alt="" loading="lazy" /><h3>{item['title']}</h3><p>{item['position']}</p></article>)}</Carousel>;
  if (type === "pxl_list") return <ul className="e-list">{(s['lists'] || []).map((item: Settings) => <li key={item['content']}><Check className="inline mr-2 size-5" />{item['content']}</li>)}</ul>;
  if (type === "pxl_icon_box") return <article className="e-icon-box"><h3>{s['title']}</h3><p>{s['desc']}</p></article>;
