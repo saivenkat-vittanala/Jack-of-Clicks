@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "WordPress/Elementor backup",
+    "outcome": "convert public presentation to React",
+    "status": "verified",
+    "next_action": "Public homepage rendering, images, mobile navigation, and carousel checked"
+  },
+  {
+    "capability": "schema",
+    "source": "WordPress SQL",
+    "outcome": "not part of requested HTML/CSS conversion",
+    "status": "out_of_scope",
+    "next_action": "Retain original WordPress installation"
+  },
+  {
+    "capability": "records",
+    "source": "public page records",
+    "outcome": "use filtered public text and layout",
+    "status": "verified",
+    "next_action": "Public homepage rendering, images, mobile navigation, and carousel checked"
+  },
+  {
+    "capability": "auth identities",
+    "source": "WordPress accounts",
+    "outcome": "not part of requested presentation conversion",
+    "status": "out_of_scope",
+    "next_action": "No account migration requested"
+  },
+  {
+    "capability": "authorization",
+    "source": "WordPress admin",
+    "outcome": "not part of public presentation",
+    "status": "out_of_scope",
+    "next_action": "Retain original admin"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "WordPress uploads",
+    "outcome": "preserve original images via asset storage",
+    "status": "verified",
+    "next_action": "Public homepage rendering, images, mobile navigation, and carousel checked"
+  },
+  {
+    "capability": "external providers",
+    "source": "YouTube/social links",
+    "outcome": "preserve links",
+    "status": "preserved",
+    "next_action": "Live provider availability not verified"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Contact Form 7",
+    "outcome": "preserve presentation; delivery not configured",
+    "status": "pending",
+    "next_action": "Connect form delivery if requested"
+  },
+  {
+    "capability": "callbacks",
+    "source": "WordPress runtime",
+    "outcome": "not executed in React",
+    "status": "out_of_scope",
+    "next_action": "Retain original installation"
+  },
+  {
+    "capability": "webhooks",
+    "source": "none detected in public pages",
+    "outcome": "not applicable",
+    "status": "not_detected",
+    "next_action": "None"
+  },
+  {
+    "capability": "schedules",
+    "source": "WordPress cron",
+    "outcome": "not part of presentation conversion",
+    "status": "out_of_scope",
+    "next_action": "Retain original installation"
+  },
+  {
+    "capability": "secrets",
+    "source": "WordPress configuration",
+    "outcome": "exclude from conversion",
+    "status": "excluded",
+    "next_action": "None"
+  },
+  {
+    "capability": "cutover",
+    "source": "jackofclicks.com",
+    "outcome": "not requested",
+    "status": "pending",
+    "next_action": "Publish and connect domain when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "React public pages",
+    "outcome": "desktop/mobile and navigation",
+    "status": "verified",
+    "next_action": "Public homepage rendering, images, mobile navigation, and carousel checked"
+  }
+]

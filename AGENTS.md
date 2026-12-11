@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Render the uploaded public site through a shared Elementor presentation adapter and generated CSS, so source layout settings remain consistent across React pages.
+- Keep WordPress executable code and account records out of this presentation-only conversion, because the PHP installer cannot run on the target runtime.
