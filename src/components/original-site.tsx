@@ -18,6 +18,11 @@ function image(url?: string) { return url ? assets[url] ?? "" : ""; }
 function cleanHtml(html: string) { return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "").replace(/\son\w+\s*=\s*"[^"]*"/gi, "").replace(/https?:\/\/jackofclicks.com\/wp-content\/uploads\/[^"\s<>]+/g, url => image(url)).replace(/https?:\/\/jackofclicks.com/g, "").replace(/<table/g, '<table class="package-table"'); }
 function heading(text = ""): ReactNode { const match = text.match(/\[(?:highlight|typewriter) text="?([^\]]*)\]/); if (!match) return text; const first = text.split("[")[0]; const highlight = match[1]?.replace(/"/g, "").split(",")[0]; return <>{first}<em>{highlight}</em>{text.split("]")[1]}</>; }
 function Carousel({ children, label }: { children: ReactNode; label: string }) { const ref = useRef<HTMLDivElement>(null); const scroll = (left: number) => ref.current?.scrollBy({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return <><div className={`arrow-controls arrow-controls-${label.replace(/\s+/g, "-")} mb-6`}><Button variant="ghost" size="icon" aria-label={`Previous ${label}`} onClick={() => scroll(-400)}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label={`Next ${label}`} onClick={() => scroll(400)}><ArrowRight /></Button></div><div ref={ref} className={`e-carousel e-carousel-${label.replace(/\s+/g, "-")}`}>{children}</div></>; }
+function PackageTable({ html }: { html: string }) {
+ const [plan, setPlan] = useState(2);
+ const names = [...html.matchAll(/<th class="package">\s*([^<]+?)\s*</g)].map(match => (match[1] || "").split(" ")[0] || "");
+ return <div className={`e-html package-compare show-plan-${plan}`}><div className="plan-tabs" role="group" aria-label="Choose a package">{names.map((name, i) => <button type="button" key={name} aria-pressed={plan === i + 1} onClick={() => setPlan(i + 1)}>{name}</button>)}</div><div dangerouslySetInnerHTML={{ __html: cleanHtml(html) }} /></div>;
+}
 function Widget({ node }: { node: Element }) {
  const s = node.settings || {}; const type = node.widgetType;
  if (type === "pxl_heading") return <div className="e-heading">{s['sub_title'] && <span className="subtitle">{s['sub_title']}</span>}{s['title'] && (node.id === "1228d6c" ? <h1>{heading(s['title'])}</h1> : <h2>{heading(s['title'])}</h2>)}</div>;
@@ -29,7 +34,7 @@ function Widget({ node }: { node: Element }) {
  if (type === "pxl_counter") return <div className="e-counter">{s['ending_number']}{s['suffix']}</div>;
  if (type === "divider") return <div className="e-divider" />;
  if (type === "spacer") return <div className="h-20" />;
- if (type === "html") return <div className="e-html" dangerouslySetInnerHTML={{ __html: cleanHtml(s['html'] || "") }} />;
+ if (type === "html") return /<table/i.test(s['html'] || "") ? <PackageTable html={s['html']} /> : <div className="e-html" dangerouslySetInnerHTML={{ __html: cleanHtml(s['html'] || "") }} />;
  if (type === "pxl_video_player") return s['video_link'] ? <Button asChild className="play-button" variant="ghost"><a href={s['video_link']} target="_blank" rel="noreferrer" aria-label="Play video"><Play /></a></Button> : image(s['image']?.url) ? <img className="w-full" src={image(s['image']?.url)} alt="Garseo team" loading="lazy" /> : null;
  if (type === "pxl_arrow_carousel") return null;
  if (type === "pxl_post_carousel" && s['post_type'] === "service") return <Carousel label="services">{services.map((item, i) => <article className="service-item" key={item.title}><span>0{i + 1}</span><h3><a href={localLink(item.url)}>{item.title}</a></h3><p>{i < 4 ? "A wide range services which web development to digital marketing with search engine optimization" : "Organic search is one of the most ever green methods of acquiring traffic for your website."}</p><a href={localLink(item.url)}>Learn More ↗</a></article>)}</Carousel>;
