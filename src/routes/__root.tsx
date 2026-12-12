@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useMatches,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -81,17 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jackofclicks" },
-      { name: "description", content: "Jackofclicks SEO and digital marketing services." },
+      { title: "HexonCorp" },
+      { name: "description", content: "HexonCorp SEO, AI search and digital marketing services." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Jackofclicks" },
-      { property: "og:description", content: "Jackofclicks SEO and digital marketing services." },
+      { property: "og:title", content: "HexonCorp" },
+      { property: "og:description", content: "HexonCorp SEO, AI search and digital marketing services." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400&display=swap" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -106,12 +108,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // The live theme styles pages through classes on <body>; each page supplies its own.
+  const bodyClass = useMatches({
+    select: (matches) => (matches.at(-1)?.loaderData as { bodyClass?: string } | undefined)?.bodyClass,
+  });
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className={bodyClass} suppressHydrationWarning>
         {children}
         <Scripts />
       </body>

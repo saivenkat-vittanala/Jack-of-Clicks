@@ -1,8 +1,8 @@
 [
   {
     "capability": "code",
-    "source": "WordPress/Elementor backup",
-    "outcome": "convert public presentation to React",
+    "source": "live jackofclicks.com (2026-12-12)",
+    "outcome": "render captured live-site markup, styles and scripts in React",
     "status": "verified",
     "next_action": "Public homepage rendering, images, mobile navigation, and carousel checked"
   },

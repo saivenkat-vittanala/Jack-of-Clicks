@@ -29,11 +29,9 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Render the uploaded public site through a shared Elementor presentation adapter and generated CSS, so source layout settings remain consistent across React pages.
-- Keep WordPress executable code and account records out of this presentation-only conversion, because the PHP installer cannot run on the target runtime.
-
-- Keep site motion in the shared client-side motion hook with observer cleanup and reduced-motion handling, so every converted page retains its source layout and accessibility.
-- Apply leadership presentation updates in the shared team renderer rather than modifying recovered layouts, so all public team pages stay consistent without changing customer testimonials.
-- Use shared gutter tokens on section bands and mark nested layout shells in the presentation adapter to prevent compounded side spacing while retaining source column widths.
-- Derive alignment, card insets and card-row or split-list layouts from classes the presentation adapter adds (e-align-*, e-surface, e-card-row, e-split-list) and shared spacing tokens, so every page follows one alignment system instead of per-page fixes.
-- Keep the default container gap at zero and rely on source margins, because the source theme sizes side-by-side columns as exact percentages.
+- Render every public page from its captured live-site markup in `src/data/live/<slug>.json` through `LivePageView`, because the user wants the pages to match jackofclicks.com exactly; do not hand-restyle sections.
+- Keep the live theme styles as static files in `public/live/` (base.css, theme.css) linked from inside each page's markup in source order, because the cascade order between theme and per-page rules must match the source; Tailwind preflight stays off so it cannot reset them.
+- Keep all site motion in `public/live/site.js` (the source theme's scripts plus a small page-builder shim and starter), loaded once by `useLiveScripts`, so interactions stay identical to the source; internal links stay plain anchors because the scripts initialise per full page load.
+- Set the per-page body classes from loader data in the root shell, because the theme styles pages through body classes.
+- Store images and fonts as Lovable assets and reference their URLs in the captured markup and CSS; keep WordPress PHP, admin and account records out of the project.
+- Contact forms open the visitor's email app; real delivery is not wired.

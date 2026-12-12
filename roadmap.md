@@ -15,3 +15,9 @@
 # Alignment and spacing pass
 - [x] Why choose us cards in one row; counters, portfolio list, testimonials, consultation card and contact block aligned.
 - [x] Verify all homepage sections on desktop and mobile.
+
+# Match live jackofclicks.com
+- [x] Rebuild pages from the live site's markup, styles, text and images (no packages table).
+- [x] Port interactions: carousels, counters, marquee, scroll animations, sticky header, mobile menu.
+- [x] Verify homepage and inner pages on desktop and mobile against the live site.
+- [ ] Contact form delivery (forms currently open the visitor's email app) — waits on the user asking for it.
