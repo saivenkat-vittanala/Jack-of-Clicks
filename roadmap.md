@@ -21,3 +21,8 @@
 - [x] Port interactions: carousels, counters, marquee, scroll animations, sticky header, mobile menu.
 - [x] Verify homepage and inner pages on desktop and mobile against the live site.
 - [ ] Contact form delivery (forms currently open the visitor's email app) — waits on the user asking for it.
+
+# Public company-name update
+- [x] Identify all pages mentioning the former company name.
+- [x] Rename public text, page titles and logo descriptions to Jackofclicks while preserving existing URLs.
+- [x] Verify renamed pages and provide the full page list.

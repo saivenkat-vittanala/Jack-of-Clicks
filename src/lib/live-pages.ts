@@ -14,7 +14,7 @@ export async function loadLivePage(slug: string): Promise<LivePage | null> {
 }
 
 export function liveHead(page: LivePage | undefined) {
-  if (!page) return { meta: [{ title: "Page not found | HexonCorp" }, { name: "robots", content: "noindex" }] };
+  if (!page) return { meta: [{ title: "Page not found | Jackofclicks" }, { name: "robots", content: "noindex" }] };
   const meta = [
     { title: page.title },
     { property: "og:title", content: page.title },

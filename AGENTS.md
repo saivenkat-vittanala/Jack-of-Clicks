@@ -35,3 +35,4 @@ use the editor.
 - Set the per-page body classes from loader data in the root shell, because the theme styles pages through body classes.
 - Store images and fonts as Lovable assets and reference their URLs in the captured markup and CSS; keep WordPress PHP, admin and account records out of the project.
 - Contact forms open the visitor's email app; real delivery is not wired.
+- Apply requested public-name changes directly to captured page text and metadata, preserving asset URLs and external destinations so renaming cannot break images or invent social accounts.
