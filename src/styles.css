@@ -166,3 +166,6 @@
 .live-whatsapp svg { width: 28px; height: 28px; }
 @media (hover: hover) { .live-whatsapp:hover { transform: scale(1.08); color: var(--whatsapp-foreground); } }
 @media (max-width: 767px) { .live-whatsapp { right: 16px; bottom: 80px; width: 48px; height: 48px; } }
+
+/* Footer links jump to homepage sections; leave room for the sticky menu bar. */
+#about, #team, #contact { scroll-margin-top: 110px; }

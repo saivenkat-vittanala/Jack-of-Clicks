@@ -36,3 +36,4 @@ use the editor.
 - Store images and fonts as Lovable assets and reference their URLs in the captured markup and CSS; keep WordPress PHP, admin and account records out of the project.
 - Contact forms open the visitor's email app; real delivery is not wired.
 - Apply requested public-name changes directly to captured page text and metadata, preserving asset URLs and external destinations so renaming cannot break images or invent social accounts.
+- Footer links to homepage sections use `/#about`, `/#team`, `/#contact`, whose ids are added to the section containers in `src/data/live/index.json`; re-add them if the homepage is recaptured, because all 40 page footers depend on them.

@@ -11,4 +11,16 @@ describe("live pages", () => {
     expect(hasLivePage("service/yoga")).toBe(true);
     expect(hasLivePage("does-not-exist")).toBe(false);
   });
+  it("points footer links at homepage sections and matching pages", async () => {
+    const home = await loadLivePage("index");
+    const inner = await loadLivePage("faq");
+    for (const id of ["about", "team", "contact"]) expect(home?.html).toContain(`id="${id}"`);
+    for (const page of [home, inner]) {
+      const footer = page?.html.slice(page.html.indexOf("<footer")) ?? "";
+      for (const href of ["/#about", "/#team", "/#contact", "/magazine", "/case-studies", "/services"]) {
+        expect(footer).toContain(`href="${href}"`);
+      }
+      expect(footer).not.toContain('href="/about"');
+    }
+  });
 });
