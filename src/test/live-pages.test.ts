@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasLivePage, loadLivePage } from "@/lib/live-pages";
+import { hasLivePage, livePagePaths, loadLivePage } from "@/lib/live-pages";
 
 describe("live pages", () => {
   it("serves the homepage without the removed packages table", async () => {
@@ -31,5 +31,13 @@ describe("live pages", () => {
       expect(page?.description).toContain(market);
     }
     expect(page?.canonical).toBe("https://jackofclicks.com/services/wikipedia-page-creation");
+  });
+  it("describes the real services in every title and names no other company", async () => {
+    for (const path of livePagePaths()) {
+      const page = await loadLivePage(path === "/" ? "index" : path.slice(1));
+      expect(page?.title).toContain("Jackofclicks");
+      expect(page?.title).not.toContain("IT services");
+      expect(page?.html).not.toMatch(/97Display|Garseo|IT services a fast-growing/);
+    }
   });
 });
