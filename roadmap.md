@@ -20,7 +20,9 @@
 - [x] Rebuild pages from the live site's markup, styles, text and images (no packages table).
 - [x] Port interactions: carousels, counters, marquee, scroll animations, sticky header, mobile menu.
 - [x] Verify homepage and inner pages on desktop and mobile against the live site.
-- [ ] Contact form delivery (forms currently open the visitor's email app) — waits on the user asking for it.
+- [x] Store contact enquiries privately and send form details to the available owner notification address.
+- [x] Verify the form end to end, confirm the sent email, and remove the test enquiry.
+- [ ] Send to vnarsimhan@gmail.com and jackofclicks@gmail.com exactly — blocked until a sending domain is verified.
 
 # Public company-name update
 - [x] Identify all pages mentioning the former company name.

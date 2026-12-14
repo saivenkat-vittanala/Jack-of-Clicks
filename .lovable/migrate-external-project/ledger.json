@@ -51,9 +51,9 @@
   {
     "capability": "public endpoints",
     "source": "Contact Form 7",
-    "outcome": "preserve presentation; delivery not configured",
-    "status": "pending",
-    "next_action": "Connect form delivery if requested"
+    "outcome": "store enquiries privately and email form details to the project owner",
+    "status": "verified",
+    "next_action": "Add exact Gmail recipients after a sending domain is verified"
   },
   {
     "capability": "callbacks",

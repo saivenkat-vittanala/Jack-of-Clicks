@@ -4411,16 +4411,6 @@ function garseo_fit_to_screen() {
     var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); show(); } }, { rootMargin: "0px 0px -5% 0px" });
     io.observe(el);
   });
-  $(document).on("submit", "form.wpcf7-form", function (e) {
-    e.preventDefault();
-    var lines = [];
-    $(this).find("input,textarea,select").each(function () {
-      if (!this.name || this.type === "hidden" || this.type === "submit" || !this.value) return;
-      lines.push(this.name.replace(/^your-/, "") + ": " + this.value);
-    });
-    $(this).find(".wpcf7-response-output").text("Your email app will open to send this message.").css({ display: "block" });
-    window.location.href = "mailto:jackofclicks@gmail.com?subject=" + encodeURIComponent("Website enquiry") + "&body=" + encodeURIComponent(lines.join("\n"));
-  });
   window.dispatchEvent(new Event("load"));
   document.documentElement.classList.add("live-ready");
 })(jQuery);
