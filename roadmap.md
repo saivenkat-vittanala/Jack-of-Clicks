@@ -28,3 +28,8 @@
 - [x] Identify all pages mentioning the former company name.
 - [x] Rename public text, page titles and logo descriptions to Jackofclicks while preserving existing URLs.
 - [x] Verify renamed pages and provide the full page list.
+
+# SEO advisor
+- [x] Private page (/seo-advisor) where the owner adds Search Console query and page data and gets prioritized improvements from an AI model.
+- [x] Access limited to vnarsimhan@gmail.com only (owner's choice, 2026-12-14).
+- [ ] Signed-in use by the owner — cannot be checked here; needs the owner to sign in once.

@@ -45,15 +45,88 @@ export type Database = {
         }
         Relationships: []
       }
+      owner_emails: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
+      seo_reports: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          page_count: number
+          period_label: string
+          query_count: number
+          recommendations: NonNullable<Json>
+          summary: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          page_count?: number
+          period_label?: string
+          query_count?: number
+          recommendations: NonNullable<Json>
+          summary: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          page_count?: number
+          period_label?: string
+          query_count?: number
+          recommendations?: NonNullable<Json>
+          summary?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_owner_role: { Args: Record<PropertyKey, never>; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -180,6 +253,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const

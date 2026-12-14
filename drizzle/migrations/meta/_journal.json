@@ -8,6 +8,20 @@
       "when": 1797240889685,
       "tag": "0000_create_contact_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797243088853,
+      "tag": "0001_seo_advisor_access_and_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797243452977,
+      "tag": "0002_lock_owner_emails",
+      "breakpoints": true
     }
   ]
 }

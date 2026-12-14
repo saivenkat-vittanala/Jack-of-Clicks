@@ -1,0 +1,1 @@
+revoke all on public.owner_emails from anon, authenticated, public;

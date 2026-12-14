@@ -11,8 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AuthenticatedSeoAdvisorRouteImport } from './routes/_authenticated/seo-advisor'
+import { Route as ApiSeoAdvisorRouteImport } from './routes/api/seo-advisor'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,9 +28,18 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -34,39 +47,85 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedSeoAdvisorRoute = AuthenticatedSeoAdvisorRouteImport.update({
+  id: '/seo-advisor',
+  path: '/seo-advisor',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiSeoAdvisorRoute = ApiSeoAdvisorRouteImport.update({
+  id: '/api/seo-advisor',
+  path: '/api/seo-advisor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/seo-advisor': typeof AuthenticatedSeoAdvisorRoute
+  '/api/seo-advisor': typeof ApiSeoAdvisorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/seo-advisor': typeof AuthenticatedSeoAdvisorRoute
+  '/api/seo-advisor': typeof ApiSeoAdvisorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authenticated/seo-advisor': typeof AuthenticatedSeoAdvisorRoute
+  '/api/seo-advisor': typeof ApiSeoAdvisorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$' | '/about' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/$'
+    | '/about'
+    | '/auth'
+    | '/sitemap.xml'
+    | '/seo-advisor'
+    | '/api/seo-advisor'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/about' | '/sitemap.xml'
-  id: '__root__' | '/' | '/$' | '/about' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/$'
+    | '/about'
+    | '/auth'
+    | '/sitemap.xml'
+    | '/seo-advisor'
+    | '/api/seo-advisor'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/$'
+    | '/about'
+    | '/auth'
+    | '/sitemap.xml'
+    | '/_authenticated/seo-advisor'
+    | '/api/seo-advisor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiSeoAdvisorRoute: typeof ApiSeoAdvisorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,11 +144,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -99,14 +172,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/seo-advisor': {
+      id: '/_authenticated/seo-advisor'
+      path: '/seo-advisor'
+      fullPath: '/seo-advisor'
+      preLoaderRoute: typeof AuthenticatedSeoAdvisorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/seo-advisor': {
+      id: '/api/seo-advisor'
+      path: '/api/seo-advisor'
+      fullPath: '/api/seo-advisor'
+      preLoaderRoute: typeof ApiSeoAdvisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedSeoAdvisorRoute: typeof AuthenticatedSeoAdvisorRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedSeoAdvisorRoute: AuthenticatedSeoAdvisorRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiSeoAdvisorRoute: ApiSeoAdvisorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

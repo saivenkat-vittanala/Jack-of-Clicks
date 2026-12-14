@@ -169,3 +169,56 @@
 
 /* Footer links jump to homepage sections; leave room for the sticky menu bar. */
 #about, #team, #contact { scroll-margin-top: 110px; }
+
+/*
+ * Owner tools (sign-in and the SEO advisor) render inside .app-shell. The public pages bring
+ * their own reset from the live theme, so this small reset applies to the tools only.
+ */
+body:has(.app-shell) {
+  margin: 0;
+}
+.app-shell {
+  --primary: oklch(0.5 0.11 237);
+  --primary-foreground: oklch(1 0 0);
+  --ring: oklch(0.64 0.13 235);
+  --brand: oklch(0.64 0.13 235);
+  --brand-soft: oklch(0.96 0.025 235);
+  --app-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+@layer base {
+  .app-shell,
+  .app-shell *,
+  .app-shell ::before,
+  .app-shell ::after {
+    box-sizing: border-box;
+    border: 0 solid var(--border);
+  }
+  .app-shell :where(h1, h2, h3, h4, p, ul, ol, figure) {
+    margin: 0;
+  }
+  .app-shell :where(ul, ol) {
+    padding: 0;
+    list-style: none;
+  }
+  .app-shell :where(button, input, textarea) {
+    font: inherit;
+    color: inherit;
+    margin: 0;
+  }
+  .app-shell :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  .app-shell :where(img, svg) {
+    display: block;
+    max-width: 100%;
+  }
+}
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --font-display: var(--app-display);
+}
