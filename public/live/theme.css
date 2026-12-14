@@ -4337,16 +4337,16 @@ body .mfp-wrap .mfp-container .mfp-arrow.mfp-arrow-right:before{content: "";}
 }
 @keyframes pxl_loaderFlash{
   0% {
-    background-color: rgba(0, 71, 255, 0.28);
-    box-shadow: 32px 0 rgba(0, 71, 255, 0.28), -32px 0 var(--primary-color);
+    background-color: rgba(27,150,209, 0.28);
+    box-shadow: 32px 0 rgba(27,150,209, 0.28), -32px 0 var(--primary-color);
   }
   50% {
     background-color: var(--primary-color);
-    box-shadow: 32px 0 rgba(0, 71, 255, 0.28), -32px 0 rgba(0, 71, 255, 0.28);
+    box-shadow: 32px 0 rgba(27,150,209, 0.28), -32px 0 rgba(27,150,209, 0.28);
   }
   100% {
-    background-color: rgba(0, 71, 255, 0.28);
-    box-shadow: 32px 0 var(--primary-color), -32px 0 rgba(0, 71, 255, 0.28);
+    background-color: rgba(27,150,209, 0.28);
+    box-shadow: 32px 0 var(--primary-color), -32px 0 rgba(27,150,209, 0.28);
   }
 }
 @keyframes pxl_animloader{
@@ -5336,7 +5336,7 @@ body:not(.elementor-editor-active) .pxl-section-parallax-overflow.elementor-top-
   text-align: center;
   padding: 0 30px;
   position: relative;}
-.pxl-countdown .countdown-amount span{color: #0047ff;
+.pxl-countdown .countdown-amount span{color: #1B96D1;
   text-align: center;
   font-size: 48px;
   font-weight: 700;
@@ -5349,7 +5349,7 @@ body:not(.elementor-editor-active) .pxl-section-parallax-overflow.elementor-top-
   transform: translatey(-50%);
   left: -7px;
   text-transform: uppercase;
-  color: #0047ff;
+  color: #1B96D1;
   font-size: 48px;
   font-weight: 700;
   opacity: 0;}
@@ -7312,7 +7312,7 @@ textarea{resize: none;
 .pxl-service-carousel1 .pxl-swiper-slide .count_post,.pxl-service-carousel1 .pxl-grid-item .count_post{position: absolute;
   top: 56px;
   right: 55px;
-  color: #007aff;
+  color: #1B96D1;
   font-size: 24px;
   font-weight: 500;
   line-height: 31.022px;}
