@@ -34,6 +34,7 @@ use the editor.
 - Keep all site motion in `public/live/site.js` (the source theme's scripts plus a small page-builder shim and starter), loaded once by `useLiveScripts`, so interactions stay identical to the source; internal links stay plain anchors because the scripts initialise per full page load.
 - Set the per-page body classes from loader data in the root shell, because the theme styles pages through body classes.
 - Store images and fonts as Lovable assets and reference their URLs in the captured markup and CSS; keep WordPress PHP, admin and account records out of the project.
+- Replace logo images in every captured page variant together, preserving intrinsic aspect ratio; keep the favicon as a square file in public so browsers load it directly.
 - Contact forms open the visitor's email app; real delivery is not wired.
 - Apply requested public-name changes directly to captured page text and metadata, preserving asset URLs and external destinations so renaming cannot break images or invent social accounts.
 - Footer links to homepage sections use `/#about`, `/#team`, `/#contact`, whose ids are added to the section containers in `src/data/live/index.json`; re-add them if the homepage is recaptured, because all 40 page footers depend on them.
