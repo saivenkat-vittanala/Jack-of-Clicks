@@ -41,3 +41,4 @@ use the editor.
 
 - Apply brand-blue updates to both shared live stylesheets and captured per-page CSS/SVG colors, including RGB tokens, preserving alpha and non-blue colors so the source cascade cannot restore old blues.
 - Per-page search extras (`canonical`, `hreflang`, `jsonLd`) are optional fields in the page JSON emitted by `liveHead`, so SEO edits stay with the page data and survive without touching routes; re-apply them and any rewritten body text if that page is recaptured.
+- The sitemap is served by `src/routes/sitemap[.]xml.ts` from the page files in `src/data/live/` via `livePagePaths`, so new captured pages are listed automatically; every route sets `staticData.sitemap`, and duplicate captures go in that file's `DUPLICATE_PATHS`.

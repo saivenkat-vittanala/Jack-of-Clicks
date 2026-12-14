@@ -3,6 +3,7 @@ import { LivePageView } from "@/components/live-page";
 import { liveHead, loadLivePage } from "@/lib/live-pages";
 
 export const Route = createFileRoute("/$")({
+  staticData: { sitemap: true },
   loader: async ({ params }) => {
     const page = await loadLivePage((params._splat || "").replace(/^\/+|\/+$/g, ""));
     if (!page) throw notFound();

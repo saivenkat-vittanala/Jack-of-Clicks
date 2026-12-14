@@ -5,6 +5,7 @@ import { liveHead, loadLivePage } from "@/lib/live-pages";
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   loader: async () => {
     const page = await loadLivePage("index");
     if (!page) throw notFound();

@@ -16,6 +16,14 @@ export function hasLivePage(slug: string) {
   return `../data/live/${slug.replace(/\//g, "__")}.json` in modules;
 }
 
+/** Every captured page's address path, such as "/" or "/service/yoga". */
+export function livePagePaths() {
+  return Object.keys(modules)
+    .map((key) => key.replace(/^.*\/|\.json$/g, "").replace(/__/g, "/"))
+    .map((slug) => (slug === "index" ? "/" : `/${slug}`))
+    .sort();
+}
+
 export async function loadLivePage(slug: string): Promise<LivePage | null> {
   const load = modules[`../data/live/${slug.replace(/\//g, "__")}.json`];
   if (!load) return null;
