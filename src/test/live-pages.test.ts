@@ -40,4 +40,16 @@ describe("live pages", () => {
       expect(page?.html).not.toMatch(/97Display|Garseo|IT services a fast-growing/);
     }
   });
+  it("has one page per target market with its own heading, address and region", async () => {
+    const markets = { singapore: ["Singapore", "en-SG"], dubai: ["Dubai", "en-AE"], india: ["India", "en-IN"] } as const;
+    for (const [slug, [name, lang]] of Object.entries(markets)) {
+      const page = await loadLivePage(`digital-marketing-agency-${slug}`);
+      expect(page?.html.match(/<h1[\s>]/g)).toHaveLength(1);
+      expect(page?.title).toContain(name);
+      expect(page?.description).toContain(name);
+      expect(page?.canonical).toBe(`https://jackofclicks.com/digital-marketing-agency-${slug}`);
+      expect(page?.hreflang).toEqual([lang]);
+    }
+    expect((await loadLivePage("index"))?.html).toContain('href="/digital-marketing-agency-dubai"');
+  });
 });
