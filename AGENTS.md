@@ -40,3 +40,4 @@ use the editor.
 - Footer links to homepage sections use `/#about`, `/#team`, `/#contact`, whose ids are added to the section containers in `src/data/live/index.json`; re-add them if the homepage is recaptured, because all 40 page footers depend on them.
 
 - Apply brand-blue updates to both shared live stylesheets and captured per-page CSS/SVG colors, including RGB tokens, preserving alpha and non-blue colors so the source cascade cannot restore old blues.
+- Per-page search extras (`canonical`, `hreflang`, `jsonLd`) are optional fields in the page JSON emitted by `liveHead`, so SEO edits stay with the page data and survive without touching routes; re-apply them and any rewritten body text if that page is recaptured.

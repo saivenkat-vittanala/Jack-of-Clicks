@@ -23,4 +23,13 @@ describe("live pages", () => {
       expect(footer).not.toContain('href="/about"');
     }
   });
+  it("targets India, Singapore and Dubai on the Wikipedia page creation page", async () => {
+    const page = await loadLivePage("services/wikipedia-page-creation");
+    expect(page?.html.match(/<h1[\s>]/g)).toHaveLength(1);
+    for (const market of ["India", "Singapore", "Dubai"]) {
+      expect(page?.title).toContain(market);
+      expect(page?.description).toContain(market);
+    }
+    expect(page?.canonical).toBe("https://jackofclicks.com/services/wikipedia-page-creation");
+  });
 });

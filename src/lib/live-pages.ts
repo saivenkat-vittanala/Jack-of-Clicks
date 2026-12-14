@@ -1,5 +1,14 @@
 /** Pages captured from the live site; each one is loaded on demand by slug. */
-export type LivePage = { title: string; description: string; bodyClass: string; html: string };
+export type LivePage = {
+  title: string;
+  description: string;
+  bodyClass: string;
+  html: string;
+  /** Optional search extras a page can carry: its own address, the regions it targets and structured data. */
+  canonical?: string;
+  hreflang?: string[];
+  jsonLd?: unknown[];
+};
 
 const modules = import.meta.glob<{ default: LivePage }>("../data/live/*.json");
 
@@ -22,5 +31,12 @@ export function liveHead(page: LivePage | undefined) {
     { name: "twitter:card", content: "summary_large_image" },
   ];
   if (page.description) meta.push({ name: "description", content: page.description }, { property: "og:description", content: page.description });
-  return { meta };
+  const url = page.canonical;
+  if (!url) return { meta };
+  meta.push({ property: "og:url", content: url });
+  return {
+    meta,
+    links: [{ rel: "canonical", href: url }, ...(page.hreflang ?? []).map((hrefLang) => ({ rel: "alternate", hrefLang, href: url }))],
+    scripts: (page.jsonLd ?? []).map((item) => ({ type: "application/ld+json", children: JSON.stringify(item) })),
+  };
 }
