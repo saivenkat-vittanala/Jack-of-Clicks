@@ -66,4 +66,11 @@ describe("live pages", () => {
       expect(page?.html).toContain(`value="${value}"`);
     }
   });
+  it("shows case study cards without the academy link", async () => {
+    const page = await loadLivePage("case-studies");
+    const html = page?.html ?? "";
+    expect(html).not.toContain('href="/edu"');
+    expect(html).toContain('href="/paid-search-audit-case-study"');
+    expect(html.match(/class="jc-card[ "]/g)?.length ?? 0).toBeGreaterThanOrEqual(12);
+  });
 });
