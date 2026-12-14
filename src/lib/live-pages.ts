@@ -30,7 +30,10 @@ export async function loadLivePage(slug: string): Promise<LivePage | null> {
   return (await load()).default;
 }
 
-export function liveHead(page: LivePage | undefined) {
+const SITE_URL = "https://jackofclicks.com";
+
+/** Head tags for a page; every page names its own address so search engines index one copy of it. */
+export function liveHead(page: LivePage | undefined, path: string) {
   if (!page) return { meta: [{ title: "Page not found | Jackofclicks" }, { name: "robots", content: "noindex" }] };
   const meta = [
     { title: page.title },
@@ -39,8 +42,7 @@ export function liveHead(page: LivePage | undefined) {
     { name: "twitter:card", content: "summary_large_image" },
   ];
   if (page.description) meta.push({ name: "description", content: page.description }, { property: "og:description", content: page.description });
-  const url = page.canonical;
-  if (!url) return { meta };
+  const url = page.canonical ?? SITE_URL + path;
   meta.push({ property: "og:url", content: url });
   return {
     meta,

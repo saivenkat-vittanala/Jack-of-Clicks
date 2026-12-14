@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { hasLivePage, livePagePaths, loadLivePage } from "@/lib/live-pages";
+import { hasLivePage, liveHead, livePagePaths, loadLivePage } from "@/lib/live-pages";
+import { permanentLocation } from "@/lib/legacy-redirects";
 
 describe("live pages", () => {
   it("serves the homepage without the removed packages table", async () => {
@@ -72,5 +73,46 @@ describe("live pages", () => {
     expect(html).not.toContain('href="/edu"');
     expect(html).toContain('href="/paid-search-audit-case-study"');
     expect(html.match(/class="jc-card[ "]/g)?.length ?? 0).toBeGreaterThanOrEqual(12);
+  });
+  it("links only to pages that exist", async () => {
+    const known = new Set([...livePagePaths(), "/about"]);
+    for (const path of livePagePaths()) {
+      const page = await loadLivePage(path === "/" ? "index" : path.slice(1));
+      for (const [, href] of page?.html.matchAll(/<a\b[^>]*?href="(\/[^"#?]*)/g) ?? []) {
+        if (href?.startsWith("//")) continue;
+        expect(known, `${path} links to ${href}`).toContain(href === "/" ? "/" : href?.replace(/\/+$/, ""));
+      }
+    }
+  });
+  it("gives every page a description and its own address for search engines", async () => {
+    for (const path of livePagePaths()) {
+      const page = await loadLivePage(path === "/" ? "index" : path.slice(1));
+      expect(page?.description.length, path).toBeGreaterThan(50);
+      const canonical = liveHead(page ?? undefined, path).links?.find((link) => link.rel === "canonical")?.href;
+      expect(canonical).toBe(page?.canonical ?? `https://jackofclicks.com${path}`);
+    }
+  });
+  it.each([
+    ["/tag/ranking/", "/magazine"],
+    ["/author/techneel23/page/2/", "/magazine"],
+    ["/category/marketing/feed/", "/magazine"],
+    ["/comments/feed/", "/magazine"],
+    ["/portfolio/maugli-wear-fashion-website-design/", "/case-studies"],
+    ["/portfolio-category/branding/", "/case-studies"],
+    ["/portfolio-2/", "/case-studies"],
+    ["/home-5-one-page", "/"],
+    ["/home/", "/"],
+    ["/blog-standard/page/3/", "/blog-standard"],
+    ["/why-great-ux-isnt-always-great-design/feed/", "/why-great-ux-isnt-always-great-design"],
+    ["/service/yoga/", "/service/yoga"],
+    ["/?j=423830221", "/"],
+    ["/faq?replytocom=2", "/faq"],
+  ])("moves the old address %s permanently to %s", (from, to) => {
+    expect(permanentLocation(new URL(from, "https://jackofclicks.com"))).toBe(to);
+  });
+  it("leaves current addresses alone", () => {
+    for (const path of ["/", "/service/yoga", "/magazine", "/wp-admin/setup-config.php", "/seo-advisor"]) {
+      expect(permanentLocation(new URL(path, "https://jackofclicks.com"))).toBeNull();
+    }
   });
 });

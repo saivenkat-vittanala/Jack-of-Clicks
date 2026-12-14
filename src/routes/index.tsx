@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
     if (!page) throw notFound();
     return page;
   },
-  head: ({ loaderData }) => liveHead(loaderData),
+  head: ({ loaderData }) => liveHead(loaderData, "/"),
   component: Index,
 });
 

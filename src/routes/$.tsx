@@ -9,7 +9,7 @@ export const Route = createFileRoute("/$")({
     if (!page) throw notFound();
     return page;
   },
-  head: ({ loaderData }) => liveHead(loaderData),
+  head: ({ loaderData, params }) => liveHead(loaderData, `/${(params._splat || "").replace(/^\/+|\/+$/g, "")}`),
   component: Page,
 });
 
