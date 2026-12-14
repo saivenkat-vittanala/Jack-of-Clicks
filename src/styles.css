@@ -170,6 +170,72 @@
 /* Footer links jump to homepage sections; leave room for the sticky menu bar. */
 #about, #team, #contact { scroll-margin-top: 110px; }
 
+/* Market-specific enquiries use the live theme's type, brand blue and lime action colour. */
+.market-inquiry {
+  --market-form-accent: var(--primary-color);
+  --market-form-surface: oklch(0.64 0.13 235 / 5%);
+  --market-form-border: oklch(0.64 0.13 235 / 20%);
+  --market-form-text: oklch(0.129 0.042 264.695);
+  --market-form-muted: oklch(0.4 0.03 250);
+  --market-form-input: oklch(1 0 0);
+  --market-form-action: var(--four-color);
+  --market-form-action-text: var(--secondary-color);
+  margin: 56px 0 0;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--market-form-border);
+  border-radius: 25px;
+  background: var(--market-form-surface);
+  color: var(--market-form-text);
+  scroll-margin-top: 110px;
+}
+.market-inquiry-intro { max-width: 760px; margin-bottom: 28px; }
+.market-inquiry-intro h2 { margin: 0 0 14px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.03em; }
+.market-inquiry-intro p { color: var(--market-form-muted); }
+.market-inquiry-intro .market-inquiry-kicker { margin: 0 0 10px; color: var(--market-form-accent); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.market-inquiry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.market-inquiry-field { min-width: 0; }
+.market-inquiry-field-full { grid-column: 1 / -1; }
+.market-inquiry-field label { display: block; margin-bottom: 8px; color: var(--market-form-text); font-size: 14px; font-weight: 600; }
+.market-inquiry-field :where(input, select, textarea) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 13px 16px;
+  border: 1px solid var(--market-form-border);
+  border-radius: 8px;
+  background: var(--market-form-input);
+  color: var(--market-form-text);
+  font: inherit;
+  line-height: 1.5;
+}
+.market-inquiry-field textarea { min-height: 132px; resize: vertical; }
+.market-inquiry-field :where(input, select, textarea):focus { outline: 3px solid var(--market-form-border); outline-offset: 2px; border-color: var(--market-form-accent); }
+.market-inquiry-submit {
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--market-form-action);
+  color: var(--market-form-action-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.market-inquiry-submit:hover { background: var(--market-form-accent); color: var(--market-form-input); transform: translateY(-2px); }
+.market-inquiry-submit:disabled { cursor: wait; opacity: 0.65; transform: none; }
+.market-inquiry-form .wpcf7-response-output { margin: 20px 0 0; color: var(--market-form-text); }
+.market-inquiry-form .wpcf7-response-output:empty { display: none; }
+@media (max-width: 767px) {
+  .market-inquiry { margin-top: 40px; border-radius: 18px; }
+  .market-inquiry-grid { grid-template-columns: 1fr; gap: 16px; }
+  .market-inquiry-field-full { grid-column: auto; }
+  .market-inquiry-submit { width: 100%; }
+}
+
 /*
  * Owner tools (sign-in and the SEO advisor) render inside .app-shell. The public pages bring
  * their own reset from the live theme, so this small reset applies to the tools only.

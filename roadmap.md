@@ -24,6 +24,10 @@
 - [x] Verify the form end to end, confirm the sent email, and remove the test enquiry.
 - [ ] Send to vnarsimhan@gmail.com and jackofclicks@gmail.com exactly — blocked until a sending domain is verified.
 
+# Market enquiry forms
+- [x] Add tailored service enquiry forms to the India, Singapore and Dubai market pages.
+- [x] Verify desktop/mobile layouts, store a real test enquiry with its market and service, confirm the owner email, and remove the test row.
+
 # Public company-name update
 - [x] Identify all pages mentioning the former company name.
 - [x] Rename public text, page titles and logo descriptions to Jackofclicks while preserving existing URLs.

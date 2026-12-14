@@ -19,7 +19,7 @@ export function useContactForms() {
 
     for (const form of forms) {
       for (const name of ["your-name", "your-email", "your-subject", "your-message"]) {
-        form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)?.setAttribute("required", "");
+        form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[name="${name}"]`)?.setAttribute("required", "");
       }
       form.setAttribute("novalidate", "");
 

@@ -52,4 +52,18 @@ describe("live pages", () => {
     }
     expect((await loadLivePage("index"))?.html).toContain('href="/digital-marketing-agency-dubai"');
   });
+  it.each([
+    ["india", "India", ["SEO services in Chennai", "SEO services in Hyderabad", "Digital marketing training"]],
+    ["singapore", "Singapore", ["SEO services in Singapore", "Multilingual SEO in Singapore", "B2B demand generation & SEM"]],
+    ["dubai", "Dubai", ["SEO services in Dubai & UAE", "Lead generation & performance marketing", "Online reputation management"]],
+  ])("has a tailored service enquiry form for %s", async (slug, market, services) => {
+    const page = await loadLivePage(`digital-marketing-agency-${slug}`);
+    expect(page?.html.match(/class="wpcf7-form market-inquiry-form"/g)).toHaveLength(1);
+    expect(page?.html).toContain(`aria-label="${market} service enquiry"`);
+    expect(page?.html).toContain('name="your-subject"');
+    for (const service of services) {
+      const value = `${market} — ${service}`.replaceAll("&", "&amp;");
+      expect(page?.html).toContain(`value="${value}"`);
+    }
+  });
 });
