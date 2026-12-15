@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { contactSubmissionSchema } from "@/lib/contact";
+import { LEAD_SHEET_COLUMNS, leadSheetRow } from "@/lib/lead-sheet";
 
 const validSubmission = {
   name: "Test Sender",
@@ -26,5 +27,21 @@ describe("contact submissions", () => {
 
   it("rejects a submission page that is not an internal path", () => {
     expect(contactSubmissionSchema.safeParse({ ...validSubmission, page: "https://example.com" }).success).toBe(false);
+  });
+});
+
+describe("lead sheet rows", () => {
+  it("writes one value per sheet column, with the time in India", () => {
+    const row = leadSheetRow("lead-1", validSubmission, new Date("2026-12-15T07:19:00Z"));
+    expect(row).toHaveLength(LEAD_SHEET_COLUMNS.length);
+    expect(row).toEqual([
+      "2026-12-15 12:49",
+      "Test Sender",
+      "sender@example.com",
+      "SEO consultation",
+      "Please contact me about an SEO consultation.",
+      "/contact",
+      "lead-1",
+    ]);
   });
 });

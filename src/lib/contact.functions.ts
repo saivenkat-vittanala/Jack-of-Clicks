@@ -25,6 +25,14 @@ export const submitContact = createServerFn({ method: "POST" })
     // Automated submissions are retained for review but do not consume the shared email allowance.
     if (trap) return { ok: true as const };
 
+    // The enquiry is already stored, so a spreadsheet outage must not lose the visitor's confirmation.
+    try {
+      const { appendLeadToSheet } = await import("./lead-sheet.server");
+      await appendLeadToSheet(id, { name, email, subject, message, page });
+    } catch (sheetError) {
+      console.error("Lead could not be added to the Google Sheet:", sheetError instanceof Error ? sheetError.message : sheetError);
+    }
+
     const { notifyOwner } = await import("@lovable.dev/email-js");
     await notifyOwner(
       {

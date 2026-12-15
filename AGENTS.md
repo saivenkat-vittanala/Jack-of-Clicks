@@ -37,7 +37,7 @@ use the editor.
 - Set the per-page body classes from loader data in the root shell, because the theme styles pages through body classes.
 - Store images and fonts as Lovable assets and reference their URLs in the captured markup and CSS; keep WordPress PHP, admin and account records out of the project.
 - Replace logo images in every captured page variant together, preserving intrinsic aspect ratio; keep the favicon as a square file in public so browsers load it directly.
-- Contact forms submit through a validated server function, store enquiries privately in `contact_submissions`, and notify the project owner; exact custom recipients require a verified sending domain.
+- Contact forms submit through a validated server function, store enquiries privately in `contact_submissions`, and notify the project owner; exact custom recipients require a verified sending domain. The same server function then appends the enquiry to the leads Google Sheet through `src/lib/lead-sheet.server.ts` (connector gateway, values written RAW so visitor text never runs as a formula); a sheet failure is logged and never fails the submission, because the row is already stored.
 - Apply requested public-name changes directly to captured page text and metadata, preserving asset URLs and external destinations so renaming cannot break images or invent social accounts.
 - The footer About link goes to `/about-us`; footer links to homepage sections use `/#team`, `/#contact`, whose ids are added to the section containers in `src/data/live/index.json`; re-add them if the homepage is recaptured, because all 40 page footers depend on them.
 
