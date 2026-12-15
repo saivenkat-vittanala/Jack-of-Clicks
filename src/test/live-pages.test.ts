@@ -57,7 +57,7 @@ describe("live pages", () => {
     for (const id of ["about", "team", "contact"]) expect(home?.html).toContain(`id="${id}"`);
     for (const page of [home, inner]) {
       const footer = page?.html.slice(page.html.indexOf("<footer")) ?? "";
-      for (const href of ["/#about", "/#team", "/#contact", "/magazine", "/case-studies", "/services"]) {
+      for (const href of ["/about-us", "/#team", "/#contact", "/magazine", "/case-studies", "/services"]) {
         expect(footer).toContain(`href="${href}"`);
       }
       expect(footer).not.toContain('href="/about"');
