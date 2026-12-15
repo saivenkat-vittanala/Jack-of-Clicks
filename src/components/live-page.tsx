@@ -1,12 +1,12 @@
 import { useContactForms } from "@/hooks/use-contact-forms";
 import { useLiveScripts } from "@/hooks/use-live-scripts";
-import type { LivePage } from "@/lib/live-pages";
+import { LIVE_SCRIPT, type LivePage } from "@/lib/live-pages";
 
 const WHATSAPP = "https://wa.me/919148009691";
 
 /** Renders a page exactly as captured from the live site; links inside are plain page loads. */
 export function LivePageView({ page }: { page: LivePage }) {
-  useLiveScripts("1");
+  useLiveScripts(LIVE_SCRIPT);
   useContactForms();
   return (
     <>

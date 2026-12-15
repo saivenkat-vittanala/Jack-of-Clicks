@@ -1,7 +1,6 @@
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect } from "react";
 
-import { contactSubmissionSchema } from "@/lib/contact";
 import { submitContact } from "@/lib/contact.functions";
 
 const CONTACT_FORM = "form.wpcf7-form";
@@ -44,6 +43,8 @@ export function useContactForms() {
       if (form.dataset["submitting"] === "true") return;
 
       const fields = new FormData(form);
+      // The validation rules load only when a form is sent, so pages without a submission stay light.
+      const { contactSubmissionSchema } = await import("@/lib/contact");
       const parsed = contactSubmissionSchema.safeParse({
         name: fields.get("your-name") ?? "",
         email: fields.get("your-email") ?? "",

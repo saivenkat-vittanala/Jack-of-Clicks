@@ -8,7 +8,12 @@ export type LivePage = {
   canonical?: string;
   hreflang?: string[];
   jsonLd?: unknown[];
+  /** The large image a visitor sees first, fetched early so the page paints sooner. */
+  preloadImage?: string;
 };
+
+/** The interaction bundle; its name carries a hash of its content because browsers keep /assets files for a year. */
+export const LIVE_SCRIPT = "/assets/live/site.e2fe1914.js";
 
 const modules = import.meta.glob<{ default: LivePage }>("../data/live/*.json");
 
@@ -46,7 +51,11 @@ export function liveHead(page: LivePage | undefined, path: string) {
   meta.push({ property: "og:url", content: url });
   return {
     meta,
-    links: [{ rel: "canonical", href: url }, ...(page.hreflang ?? []).map((hrefLang) => ({ rel: "alternate", hrefLang, href: url }))],
+    links: [
+      ...(page.preloadImage ? [{ rel: "preload", as: "image", href: page.preloadImage, fetchPriority: "high" as const }] : []),
+      { rel: "canonical", href: url },
+      ...(page.hreflang ?? []).map((hrefLang) => ({ rel: "alternate", hrefLang, href: url })),
+    ],
     scripts: (page.jsonLd ?? []).map((item) => ({ type: "application/ld+json", children: JSON.stringify(item) })),
   };
 }

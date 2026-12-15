@@ -370,3 +370,12 @@ body:has(.app-shell) {
   .jc-card, .jc-card::after, .jc-card .jc-cta::after, .jc-cases-btn { transition: none; }
   .jc-card:hover, .jc-card:focus-visible { transform: none; }
 }
+
+/* Slider arrows: at least a 44px tap area with the icon centred, so they are easy to hit on phones. */
+.pxl-swiper-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}

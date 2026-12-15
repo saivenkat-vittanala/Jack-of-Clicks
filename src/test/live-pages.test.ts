@@ -3,6 +3,31 @@ import { hasLivePage, liveHead, livePagePaths, loadLivePage } from "@/lib/live-p
 import { permanentLocation } from "@/lib/legacy-redirects";
 
 describe("live pages", () => {
+  it("links shared files whose names match their content, so a year-long browser cache never serves a stale copy", async () => {
+    const { createHash } = await import("node:crypto");
+    const { readFileSync } = await import("node:fs");
+    const { LIVE_SCRIPT } = await import("@/lib/live-pages");
+    const seen = new Set([LIVE_SCRIPT]);
+    for (const path of livePagePaths()) {
+      const page = await loadLivePage(path === "/" ? "index" : path.slice(1));
+      expect(page?.html).not.toContain('"/live/');
+      for (const match of page?.html.matchAll(/"(\/assets\/live\/[^"]+)"/g) ?? []) seen.add(match[1] ?? "");
+    }
+    expect(seen.size).toBe(3);
+    for (const file of seen) {
+      const hash = createHash("sha256").update(readFileSync(`public${file}`)).digest("hex").slice(0, 8);
+      expect(file.split(".").at(-2)).toBe(hash);
+    }
+  });
+  it("names icon-only social links and loads fonts with a single request", async () => {
+    for (const path of livePagePaths()) {
+      const page = await loadLivePage(path === "/" ? "index" : path.slice(1));
+      expect(page?.html.match(/fonts\.googleapis\.com/g)).toHaveLength(1);
+      for (const match of page?.html.matchAll(/<a\b([^>]*)>\s*<i [^>]*class="fab [^>]*><\/i>\s*<\/a>/g) ?? []) {
+        expect(match[1]).toContain("aria-label=");
+      }
+    }
+  });
   it("serves the homepage without the removed packages table", async () => {
     const page = await loadLivePage("index");
     expect(page?.html).toContain("pxl-wapper");

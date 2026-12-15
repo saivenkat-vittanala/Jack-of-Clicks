@@ -30,8 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Render every public page from its captured live-site markup in `src/data/live/<slug>.json` through `LivePageView`, because the user wants the pages to match jackofclicks.com exactly; do not hand-restyle sections.
-- Keep the live theme styles as static files in `public/live/` (base.css, theme.css) linked from inside each page's markup in source order, because the cascade order between theme and per-page rules must match the source; Tailwind preflight stays off so it cannot reset them.
-- Keep all site motion in `public/live/site.js` (the source theme's scripts plus a small page-builder shim and starter), loaded once by `useLiveScripts`, so interactions stay identical to the source; internal links stay plain anchors because the scripts initialise per full page load.
+- Keep the live theme styles as static files in `public/assets/live/` (base, theme) linked from inside each page's markup in source order, because the cascade order between theme and per-page rules must match the source; Tailwind preflight stays off so it cannot reset them.
+- Keep all site motion in the `public/assets/live/` site script (the source theme's scripts plus a small page-builder shim and starter), loaded once by `useLiveScripts` from `LIVE_SCRIPT`, so interactions stay identical to the source; internal links stay plain anchors because the scripts initialise per full page load.
+- Files in `public/assets/live/` are named `<name>.<first 8 hex of sha256>.<ext>` because hosting tells browsers to keep everything under `/assets/` for a year; after editing one, rename it to its new hash and update every reference (page markup, `LIVE_SCRIPT`) — the page tests fail on a stale name.
+- Each page loads its web fonts with one combined Google Fonts link and names every icon-only link with `aria-label`; captured `<img>` tags carry their intrinsic `width` and `height`. Re-apply all three if a page is recaptured.
 - Set the per-page body classes from loader data in the root shell, because the theme styles pages through body classes.
 - Store images and fonts as Lovable assets and reference their URLs in the captured markup and CSS; keep WordPress PHP, admin and account records out of the project.
 - Replace logo images in every captured page variant together, preserving intrinsic aspect ratio; keep the favicon as a square file in public so browsers load it directly.

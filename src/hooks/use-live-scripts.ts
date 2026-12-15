@@ -5,13 +5,13 @@ declare global {
 }
 
 /** Loads the live site's interaction bundle once, after the page markup is in place. */
-export function useLiveScripts(version: string) {
+export function useLiveScripts(src: string) {
   useEffect(() => {
     if (window.__liveScripts) return;
     window.__liveScripts = true;
     const script = document.createElement("script");
-    script.src = `/live/site.js?v=${version}`;
+    script.src = src;
     script.async = false;
     document.body.appendChild(script);
-  }, [version]);
+  }, [src]);
 }
