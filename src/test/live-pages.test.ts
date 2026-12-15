@@ -26,6 +26,13 @@ describe("live pages", () => {
       for (const match of page?.html.matchAll(/<a\b([^>]*)>\s*<i [^>]*class="fab [^>]*><\/i>\s*<\/a>/g) ?? []) {
         expect(match[1]).toContain("aria-label=");
       }
+      // A link or button that holds no words (an icon, a picture or nothing at all) must still carry a name.
+      for (const match of page?.html.matchAll(/<a\b([^>]*\bhref="[^"]*"[^>]*)>((?:(?!<\/a>)[\s\S])*)<\/a>/g) ?? []) {
+        const words = (match[2] ?? "").replace(/<[^>]+>/g, "").trim();
+        const named = /aria-label="[^"]+"/.test(match[1] ?? "") || /<img[^>]*alt="[^"]+"/.test(match[2] ?? "");
+        expect(words !== "" || named, `${path}: ${match[0].slice(0, 120)}`).toBe(true);
+      }
+      expect(page?.html).not.toContain('class="search-submit">');
     }
   });
   it("serves the homepage without the removed packages table", async () => {

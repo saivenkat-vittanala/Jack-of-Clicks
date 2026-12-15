@@ -379,3 +379,19 @@ body:has(.app-shell) {
   min-width: 44px;
   min-height: 44px;
 }
+
+/* Small icon links (footer social icons, share icons): a 44px tap area around each icon, without changing how they look. */
+.pxl-icon-list a,
+.wrap-social a {
+  position: relative;
+}
+.pxl-icon-list a::after,
+.wrap-social a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
