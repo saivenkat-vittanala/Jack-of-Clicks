@@ -4,7 +4,8 @@ import { renderErrorPage } from "./lib/error-page";
 import { permanentLocation } from "./lib/legacy-redirects";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
-const errorMiddleware = createMiddleware().server(async ({ next }) => {
+const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
+  if (new URL(request.url).pathname.startsWith("/lovable/")) return next();
   try {
     return await next();
   } catch (error) {
@@ -23,12 +24,13 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
 const csrfMiddleware = createCsrfMiddleware({
-  filter: (ctx) => ctx.handlerType === "serverFn",
+  filter: (ctx) => ctx.handlerType === "serverFn" && !new URL(ctx.request.url).pathname.startsWith("/lovable/"),
 });
 
 // Old-site addresses, trailing slashes and tracking leftovers move permanently to the current page,
 // so search engines keep one address per page.
 const permanentRedirectMiddleware = createMiddleware().server(async ({ next, request }) => {
+  if (new URL(request.url).pathname.startsWith("/lovable/")) return next();
   if (request.method === "GET" || request.method === "HEAD") {
     const url = new URL(request.url);
     const location = url.pathname.startsWith("/_") || url.pathname.startsWith("/api/") ? null : permanentLocation(url);

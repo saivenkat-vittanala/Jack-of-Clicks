@@ -1,7 +1,10 @@
+import React from "react";
+import { render } from "@react-email/render";
 import { describe, expect, it } from "vitest";
 
 import { contactSubmissionSchema } from "@/lib/contact";
 import { LEAD_SHEET_COLUMNS, leadSheetRow } from "@/lib/lead-sheet";
+import { TEMPLATES } from "@/lib/email-templates/registry";
 
 const validSubmission = {
   name: "Test Sender",
@@ -27,6 +30,25 @@ describe("contact submissions", () => {
 
   it("rejects a submission page that is not an internal path", () => {
     expect(contactSubmissionSchema.safeParse({ ...validSubmission, page: "https://example.com" }).success).toBe(false);
+  });
+});
+
+describe("lead notification email", () => {
+  it("always sends new enquiries to the owner's chosen Gmail address", () => {
+    const template = TEMPLATES["new-lead-notification"];
+    expect(template?.to).toBe("vnarsimhan@gmail.com");
+    expect(template?.displayName).toBe("New website lead");
+  });
+
+  it("includes the visitor's contact details, service, message and source page", async () => {
+    const template = TEMPLATES["new-lead-notification"];
+    if (!template) throw new Error("Lead notification template is missing");
+    const html = await render(React.createElement(template.component, validSubmission));
+    expect(html).toContain("Test Sender");
+    expect(html).toContain("sender@example.com");
+    expect(html).toContain("SEO consultation");
+    expect(html).toContain("Please contact me about an SEO consultation.");
+    expect(html).toContain("https://jackofclicks.com/contact");
   });
 });
 

@@ -33,15 +33,17 @@ export const submitContact = createServerFn({ method: "POST" })
       console.error("Lead could not be added to the Google Sheet:", sheetError instanceof Error ? sheetError.message : sheetError);
     }
 
-    const { notifyOwner } = await import("@lovable.dev/email-js");
-    await notifyOwner(
-      {
-        subject: "New Jackofclicks website enquiry",
-        text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\nPage: ${page}\n\n${message}`,
+    // The enquiry is already stored and added to the sheet, so an email outage must not lose it.
+    try {
+      const { sendTemplateEmail } = await import("./email-templates/send-email");
+      await sendTemplateEmail("new-lead-notification", "vnarsimhan@gmail.com", {
+        templateData: { name, email, subject, message, page, submissionId: id },
         replyTo: email,
-      },
-      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `contact-${id}` },
-    );
+        idempotencyKey: `new-lead-notification-${id}`,
+      });
+    } catch (emailError) {
+      console.error("Lead notification email could not be sent:", emailError instanceof Error ? emailError.message : emailError);
+    }
 
     return { ok: true as const };
   });

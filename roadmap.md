@@ -22,7 +22,7 @@
 - [x] Verify homepage and inner pages on desktop and mobile against the live site.
 - [x] Store contact enquiries privately and send form details to the available owner notification address.
 - [x] Verify the form end to end, confirm the sent email, and remove the test enquiry.
-- [ ] Send to vnarsimhan@gmail.com and jackofclicks@gmail.com exactly — blocked until a sending domain is verified.
+- [ ] Send each enquiry to vnarsimhan@gmail.com through the branded lead email — configured; sending starts after notify.jackofclicks.com passes DNS verification.
 
 # Market enquiry forms
 - [x] Add tailored service enquiry forms to the India, Singapore and Dubai market pages.
