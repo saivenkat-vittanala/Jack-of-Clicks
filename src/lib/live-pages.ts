@@ -13,7 +13,7 @@ export type LivePage = {
 };
 
 /** The interaction bundle; its name carries a hash of its content because browsers keep /assets files for a year. */
-export const LIVE_SCRIPT = "/assets/live/site.e2fe1914.js";
+export const LIVE_SCRIPT = "/assets/live/site.5daf1015.js";
 
 const modules = import.meta.glob<{ default: LivePage }>("../data/live/*.json");
 
@@ -35,10 +35,32 @@ export async function loadLivePage(slug: string): Promise<LivePage | null> {
   return (await load()).default;
 }
 
+/** What a route hands to the browser: everything about the page except its markup. */
+export type LivePageMeta = Omit<LivePage, "html"> & { slug: string };
+
+const htmlBySlug = new Map<string, string>();
+
+/**
+ * Loads a page for a route. The markup is already in the HTML the server sends, so it is kept
+ * here instead of being returned: route data is repeated inside the document, which would send it twice.
+ */
+export async function loadLivePageMeta(slug: string): Promise<LivePageMeta | null> {
+  const page = await loadLivePage(slug);
+  if (!page) return null;
+  htmlBySlug.set(slug, page.html);
+  const { html: _html, ...meta } = page;
+  return { ...meta, slug };
+}
+
+/** The markup remembered by `loadLivePageMeta`; undefined in a browser that received the page from the server. */
+export function liveHtml(slug: string) {
+  return htmlBySlug.get(slug);
+}
+
 const SITE_URL = "https://jackofclicks.com";
 
 /** Head tags for a page; every page names its own address so search engines index one copy of it. */
-export function liveHead(page: LivePage | undefined, path: string) {
+export function liveHead(page: Omit<LivePage, "html"> | undefined, path: string) {
   if (!page) return { meta: [{ title: "Page not found | Jackofclicks" }, { name: "robots", content: "noindex" }] };
   const meta = [
     { title: page.title },

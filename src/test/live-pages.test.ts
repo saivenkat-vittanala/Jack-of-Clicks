@@ -35,6 +35,13 @@ describe("live pages", () => {
       expect(page?.html).not.toContain('class="search-submit">');
     }
   });
+  it("hands routes a page without its markup, so the document carries the markup once", async () => {
+    const { liveHtml, loadLivePageMeta } = await import("@/lib/live-pages");
+    const meta = await loadLivePageMeta("index");
+    expect(meta && "html" in meta).toBe(false);
+    expect(meta?.bodyClass).toBeTruthy();
+    expect(liveHtml("index")).toContain("pxl-wapper");
+  });
   it("serves the homepage without the removed packages table", async () => {
     const page = await loadLivePage("index");
     expect(page?.html).toContain("pxl-wapper");
