@@ -37,3 +37,6 @@
 - [x] Private page (/seo-advisor) where the owner adds Search Console query and page data and gets prioritized improvements from an AI model.
 - [x] Access limited to vnarsimhan@gmail.com only (owner's choice, 2026-12-14).
 - [ ] Signed-in use by the owner — cannot be checked here; needs the owner to sign in once.
+
+# Official WhatsApp chatbot
+- [ ] Receive customer messages, reply automatically, and forward captured leads to the existing Google Sheet and vnarsimhan@gmail.com — blocked until a workspace administrator connects and shares WhatsApp Business with this project. No connection is available, and this workspace accepts no connector requests.
