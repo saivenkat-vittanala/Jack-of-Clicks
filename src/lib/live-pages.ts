@@ -13,7 +13,7 @@ export type LivePage = {
 };
 
 /** The interaction bundle; its name carries a hash of its content because browsers keep /assets files for a year. */
-export const LIVE_SCRIPT = "/assets/live/site.5daf1015.js";
+export const LIVE_SCRIPT = "/assets/live/site.49a53e51.js";
 
 const modules = import.meta.glob<{ default: LivePage }>("../data/live/*.json");
 
