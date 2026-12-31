@@ -40,3 +40,8 @@
 
 # Official WhatsApp chatbot
 - [ ] Receive customer messages, reply automatically, and forward captured leads to the existing Google Sheet and vnarsimhan@gmail.com — blocked until a workspace administrator connects and shares WhatsApp Business with this project. No connection is available, and this workspace accepts no connector requests.
+
+# B2B branding Rate page
+- [x] Research published competitor prices and define comparable scopes.
+- [x] Create /rate with B2B service benefits, contemporary formats and clearly proposed rates; link it from Pricing and Services.
+- [x] Verify the new page and enquiry navigation on desktop and phone.
